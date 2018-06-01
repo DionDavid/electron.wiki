@@ -14,6 +14,9 @@ Navigate to the Web Packages header in the Solution Explorer, which is stated un
 _Figure 1.1.1: Create services package project._
 
 
+
+
+
 Now an interface comes up. Fill in the name of the service project and the display name of the service project. Additionally, you can give a version and select which solutions need to include the new service project. For now we just select the servoy_training solution.
 
 [[images/tutorial-images/sending-information/2.png]]
