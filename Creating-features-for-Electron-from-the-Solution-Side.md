@@ -11,18 +11,25 @@ In the steps below, the implementation of creating an Angular Service and includ
 Navigate to the Web Packages header in the Solution Explorer, which is stated under the current solution. Right click and you will see some options. Select “create service package project”.
 
 [[images/tutorial-images/sending-information/1.png]]
+_Figure 1.1.1: Create services package project._
+
 
 Now an interface comes up. Fill in the name of the service project and the display name of the service project. Additionally, you can give a version and select which solutions need to include the new service project. For now we just select the servoy_training solution.
 
 [[images/tutorial-images/sending-information/2.png]]
+_Figure 1.1.2: Configure new Web-Service package._
+
 
 Now under Web Packages the new service project is listed. In this case we called it “ElectronService”. Right click this service project and the option to create a new service will come up. Click on it. 
 
 [[images/tutorial-images/sending-information/3.png]]
+_Figure 1.1.3: Create new service inside Web-Service package._
+
 
 Provide the name of the service you want to create. For now we just simply call it electron
 
 [[images/tutorial-images/sending-information/4.png]]
+_Figure 1.1.4: Provide a name for the service._
 
 
 ### Step 2.
@@ -30,20 +37,28 @@ Provide the name of the service you want to create. For now we just simply call 
 Now the service “electron” is created. With the creation of this service, two files are generated, which you can see in the left bottom of figure 1.2.1. A JavaScript file and a specification file. Click on “electron.js”.
 
 [[images/tutorial-images/sending-information/5.png]]
+_Figure 1.2.1: Generated files of created service._
+
 
 In the electron.js file we see that there exists generated code, which is an angular module with a factory service. Inside the factory service we can use the ipcRenderer of Electron because it is injected globally from the Electron framework. We don’t have to define it. 
 
 [[images/tutorial-images/sending-information/6.png]]
+_Figure 1.2.2: Angular Module – Factory Service._
+
 
 Inside the return statement we can create new functions. Let’s replace the “helloworld” function from figure 1.2.2 with the “sendToPrinter function” from figure 1.2.3. Inside this function we use the send function of the ipcRenderer. The named pipe is “selected-printer”. In Electron there needs to exist an on function with the same named pipe. This function will handle the action of the attached printer. 
 
 [[images/tutorial-images/sending-information/7.png]]
+_Figure 1.2.3: sendToPrinter function in Factory Service._
 
 To use the function “sendToPrinter” we have to specify it in the generated specification file “electron.spec”. This specification is a json file. Let’s replace the helloworld function with its parameter in figure 1.2.4 with the sendToPrinter function with its parameters as in figure 1.2.5.
 
 [[images/tutorial-images/sending-information/8.png]]
+_Figure 1.2.4: Specification file of service._
+
 
 [[images/tutorial-images/sending-information/9.png]]
+_Figure 1.2.5: Specify sendToPrinter function inside specification file of service._
 
 
 ### Step 3.
@@ -51,14 +66,19 @@ To use the function “sendToPrinter” we have to specify it in the generated s
 Now navigate to a form where you want the implementation of sending a message to the printer. Right click on the form and select Open in Form Editor. 
 
 [[images/tutorial-images/sending-information/10.png]]
+_Figure 1.3.1: Open Form Editor of a form._
+
 
 To use the function to send a message to the printer we use a simple button. Let’s call it print hello. Add an onAction event to the created button.
 
 [[images/tutorial-images/sending-information/11.png]]
+_Figure 1.3.2: Create a button and create onAction event for this button._
+
 
 We have to specify a name for the event method. Let’s call it onActionPrint. 
 
 [[images/tutorial-images/sending-information/12.png]]
+_Figure 1.3.3: Select Form from Select Method and specify method name._
 
 Now navigate to “Open in Script Editor” as you can see in figure 1.3.4. The function onActionPrint exists inside the script. Here we can simply call the function from the factory service by writing: 
 
@@ -68,8 +88,12 @@ plugins.electron.sendToPrinter(“TestPrinter”, “Hello”)
 This is done with code completion.  
 
 [[images/tutorial-images/sending-information/13.png]]
+_Figure 1.3.4: Open Script Editor of the form._
+
 
 [[images/tutorial-images/sending-information/14.png]]
+_Figure 1.3.5: OnActionPrint method with code-completion of Web-Service package._
+
 
 
 ## Retrieving information
@@ -88,10 +112,13 @@ Then after we use the send function of the ipcRenderer to request a list of the 
 Electron will then send back the list of printers as an object through the named pipe: “printer-list”. To pick this up we use the on function of the ipcRenderer. Inside we use the resolve function of the deferred to pick up the value of the callback “printer_list”. After it is resolved we return the promise to the script of the chosen form. 
 
 [[/images/tutorial-images/retrieving-information/1.png]]
+_Figure 2.1.1: implementation of $q component and retrievePrinters method._
+
 
 Inside the specification file we have to add the function again. This time we have to specify its return function as an object. Since Electron will send it back as an object.
 
 [[/images/tutorial-images/retrieving-information/2.png]]
+_Figure 2.1.2: Specification of retrievePrinters method._
 
 
 ### Step 2.
@@ -99,17 +126,24 @@ Inside the specification file we have to add the function again. This time we ha
 In step 3 of sending information, we now replace the Print Hello button with a Retrieve Printers button in the form we chose. We also add a combobox with a custom valuelist. Let’s call this valuelist “printerlist”.   
 
 [[/images/tutorial-images/retrieving-information/3.png]]
+_Figure 2.2.1: Create new button and combobox and create value list for combobox._
+
 
 Now we have to add an onAction event again. Let’s call this event onActionRetrievePrinters
 
 [[/images/tutorial-images/retrieving-information/4.png]]
+_Figure 2.2.2: OnAction event for the new button and Select Form from Select Method and specify method name._
+
 
 Inside the onActionRetrievePrinters function we first create an Array printerList. Then we call the retrievePrinters function from the Angular service to get the printers from Electron. After we do a for-loop to get all the printers from the json object and add it to the printerList Array and fill the valuelist “printerlist”.
 
 [[/images/tutorial-images/retrieving-information/5.png]]
+_Figure 2.2.3: OnActionRetrievePrinters method with code-completion of Web-Service package._
+
 
 ### Step 3.
 
 Now when we load the application inside Electron, we click on the retrieve printers button to retrieve a list of all the printers. Now the combobox is filled with the attached printers of the local machine like in figure 2.2.4.
 
 [[/images/tutorial-images/retrieving-information/6.png]]
+_Figure 2.2.4: Result of retrieving information of attached printers._
