@@ -1,12 +1,17 @@
-# Angular Service Creation in Servoy
+# Creation of features
+
+This tutorial is a brief explanation of how to create features for the Servoy Electron Client.
+
+## Angular Service Creation in Servoy Developer
+
 
 For making Electron work with a solution created with the Servoy Developer, an Angular Service needs to be created inside the solution. In this manual, all the steps for creating the Angular Service for Electron will be shown. To give the community the option to create additional features this manual will give an impression on how to make the communication work from the side of the solution.
 
-## Sending Information
+### Sending Information
 
 In the steps below, the implementation of creating an Angular Service and including its functions will be explained. Furthermore, the use of IPC will be shown to give a direction on how you can create an Angular Service with features for Electron.
 
-### Step 1.
+#### Step 1.
 
 Navigate to the Web Packages header in the Solution Explorer, which is stated under the current solution. Right click and you will see some options. Select “create service package project”.
 
@@ -31,7 +36,7 @@ Provide the name of the service you want to create. For now we just simply call 
 _Figure 1.1.4: Provide a name for the service._
 
 
-### Step 2.
+#### Step 2.
 
 Now the service “electron” is created. With the creation of this service, two files are generated, which you can see in the left bottom of figure 1.2.1. A JavaScript file and a specification file. Click on “electron.js”.
 
@@ -60,7 +65,7 @@ _Figure 1.2.4: Specification file of service._
 _Figure 1.2.5: Specify sendToPrinter function inside specification file of service._
 
 
-### Step 3.
+#### Step 3.
 
 Now navigate to a form where you want the implementation of sending a message to the printer. Right click on the form and select Open in Form Editor. 
 
@@ -100,7 +105,7 @@ _Figure 1.3.5: OnActionPrint method with code-completion of Web-Service package.
 To understand how retrieving information from Electron works you should first read on how the implementation of sending information is done because these steps will go further after the creation of an Angular Service. Retrieving information from Electron needs a bit of adjustment of the generated JavaScript file in the Angular Service. How it works will be shown in the steps below. 
 
 
-### Step 1.
+#### Step 1.
 
 In the Angular Service we first have to change the factory service. We have to include the $q component so that we can wait for a callback of Electron. 
 
@@ -120,7 +125,7 @@ Inside the specification file we have to add the function again. This time we ha
 _Figure 2.1.2: Specification of retrievePrinters method._
 
 
-### Step 2.
+#### Step 2.
 
 In step 3 of sending information, we now replace the Print Hello button with a Retrieve Printers button in the form we chose. We also add a combobox with a custom valuelist. Let’s call this valuelist “printerlist”.   
 
@@ -140,7 +145,7 @@ Inside the onActionRetrievePrinters function we first create an Array printerLis
 _Figure 2.2.3: OnActionRetrievePrinters method with code-completion of Web-Service package._
 
 
-### Step 3.
+#### Step 3.
 
 Now when we load the application inside Electron, we click on the retrieve printers button to retrieve a list of all the printers. Now the combobox is filled with the attached printers of the local machine like in figure 2.2.4.
 
