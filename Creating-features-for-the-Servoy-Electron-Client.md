@@ -20,7 +20,6 @@ This tutorial is a brief explanation of how to create features for the Servoy El
 
 ## Angular Service Creation in Servoy Developer
 
->>>>>>> e212076560c1365e7513a4c3b1bc681ae7160ea8:Creating-features-for-the-Servoy-Electron-Client.md
 
 For making Electron work with a solution created with the Servoy Developer, an Angular Service needs to be created inside the solution. In this manual, all the steps for creating the Angular Service for Electron will be shown. To give the community the option to create additional features this manual will give an impression on how to make the communication work from the side of the solution.
 
