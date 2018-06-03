@@ -223,7 +223,9 @@ Sending information back has two ways. First, we can just use the send function 
 [[/images/tutorial-images/electron/6.png]]
 _Figure 3.3.1: Send message back in on function of IPC._
 
+Since the IPC functions are almost the same in the solution and in Electron, it is fairly easy to create new functions. The most important is that you follow the code conventions and use libraries that are up to date and safe. This project uses external applications to keep track of vulnerabilities, updates and code maintenance. This way you can see if your newly created feature is safe. 
 
+Goodluck with creating new features!
 
 
 
