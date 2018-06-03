@@ -1,6 +1,6 @@
 # Creation of features
 
-This tutorial is a brief explanation of how to create features for the Servoy Electron Client.
+This tutorial is a brief explanation of how to create features for the Servoy Electron Client. The first part will explain on how to create features from the solution side and the other part will explain on how to create features from Electron's side.
 
 ## Angular Service Creation in Servoy Developer
 
@@ -151,3 +151,18 @@ Now when we load the application inside Electron, we click on the retrieve print
 
 [[/images/tutorial-images/retrieving-information/6.png]]
 _Figure 2.2.4: Result of retrieving information of attached printers._
+
+## Feature creation in Electron
+
+Here an explanation will be given to understand how to create a feature in Electron and how the communication will work from Electron to the solution.
+
+### Creating a function
+
+
+
+
+
+
+
+
+
