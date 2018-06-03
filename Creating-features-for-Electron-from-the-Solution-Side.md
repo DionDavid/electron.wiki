@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Angular Service Creation in Servoy](#angular-service-creation-in-servoy)
+  - [Sending Information](#sending-information)
+    - [Step 1.](#step-1)
+    - [Step 2.](#step-2)
+    - [Step 3.](#step-3)
+  - [Retrieving information](#retrieving-information)
+    - [Step 1.](#step-1-1)
+    - [Step 2.](#step-2-1)
+    - [Step 3.](#step-3-1)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Angular Service Creation in Servoy
 
 For making Electron work with a solution created with the Servoy Developer, an Angular Service needs to be created inside the solution. In this manual, all the steps for creating the Angular Service for Electron will be shown. To give the community the option to create additional features this manual will give an impression on how to make the communication work from the side of the solution.
