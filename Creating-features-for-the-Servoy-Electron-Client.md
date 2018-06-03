@@ -175,13 +175,32 @@ _Figure 2.2.4: Result of retrieving information of attached printers._
 
 ## Feature creation in Electron
 
-Here an explanation will be given in steps to understand how to create a feature in Electron and how the communication will work from Electron to the solution. First, you should have an understanding of how the processes and inter-process communication (IPC) works. You can read this on these pages inside the wiki:
+Here an explanation will be given in steps to understand how to create a feature in Electron and how the communication will work from Electron to the solution. First, you should have an understanding of how the processes of Electron and inter-process communication (IPC) works. You can read this on these pages inside the wiki:
 
 - [Main and Renderer process](https://github.com/DionDavid/electron/wiki/The-Main-and-Renderer-process-of-Electron)
 - [Inter-Process Communication](https://github.com/DionDavid/electron/wiki/Inter-Process-Communication-(IPC))
 
-### Creating a function
+### Retrieving information
 
+In Figure 1.2.3 we use the IPC function with the pipe name: 'selected-printer' from the solution side. Therefore, we have to create an IPC function with the same pipe name in Electron with the on function. In Figure 3.1.1 you can see how this function is written inside Electron. 
+
+[[/images/tutorial-images/electron/1.png]]
+_Figure 2.2.4: IPC of selected-printer pipe-name._
+
+Inside the IPC function we call another function, which is a function that uses the [node-printer](https://github.com/tojocky/node-printer) library that is required in the top of the file. This function sends a text to the selected-printer. 
+
+[[/images/tutorial-images/electron/2.png]]
+_Figure 2.2.4: Function to send text to printer._
+
+### Sending information
+
+
+
+
+
+
+
+ 
 
 
 
