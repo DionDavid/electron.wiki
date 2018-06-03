@@ -1,6 +1,5 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Creation of features](#creation-of-features)
   - [Angular Service Creation in Servoy Developer](#angular-service-creation-in-servoy-developer)
@@ -137,7 +136,7 @@ _Figure 1.3.5: OnActionPrint method with code-completion of Web-Service package.
 
 
 
-## Retrieving information
+### Retrieving information
 
 To understand how retrieving information from Electron works you should first read on how the implementation of sending information is done because these steps will go further after the creation of an Angular Service. Retrieving information from Electron needs a bit of adjustment of the generated JavaScript file in the Angular Service. How it works will be shown in the steps below. 
 
