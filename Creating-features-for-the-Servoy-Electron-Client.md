@@ -180,19 +180,39 @@ Here an explanation will be given in steps to understand how to create a feature
 - [Main and Renderer process](https://github.com/DionDavid/electron/wiki/The-Main-and-Renderer-process-of-Electron)
 - [Inter-Process Communication](https://github.com/DionDavid/electron/wiki/Inter-Process-Communication-(IPC))
 
+In Electron we have the main.js file which handles every IPC event. Since a lot of features can be added later on, we have to keep the main.js clean and short. Therefore, I recommend keeping the IPC functions in the file of the feature and just pass the IPC component of the main process as an argument. This goes as follows:
+
+1. We have the printer.js file where the printer feature is implemented. In this file, we create an initIPC function which includes all the IPC functions of the printer feature.
+
+[[/images/tutorial-images/electron/1.png]]
+_Figure 3.1.1: initIPC function which includes all the IPC functions._
+
+2. We export this initIPC function with module.exports at the end of the file
+
+[[/images/tutorial-images/electron/2.png]]
+_Figure 3.1.2: Export of the initIPC function._
+
+3. Then in the main.js file we require the printer feature and call the initIPC function of this feature.
+
+[[/images/tutorial-images/electron/3.png]]
+_Figure 3.1.3: Call of the initIPC function of the feature in main.js._
+
+
 ### Retrieving information
 
 In Figure 1.2.3 we use the IPC function with the pipe name: 'selected-printer' from the solution side. Therefore, we have to create an IPC function with the same pipe name in Electron with the on function. In Figure 3.1.1 you can see how this function is written inside Electron. 
 
-[[/images/tutorial-images/electron/1.png]]
-_Figure 2.2.4: IPC of selected-printer pipe-name._
+[[/images/tutorial-images/electron/4.png]]
+_Figure 3.2.1: IPC of selected-printer pipe-name._
 
 On the moment the on function of the IPC function is called, the IPC function will call another function, which is a function that uses the [node-printer](https://github.com/tojocky/node-printer) library that is required in the top of the file. This function sends a text to the selected-printer. 
 
-[[/images/tutorial-images/electron/2.png]]
-_Figure 2.2.4: Function to send text to printer._
+[[/images/tutorial-images/electron/5.png]]
+_Figure 3.2.2: Function to send text to printer._
 
 ### Sending information
+
+Sending information back has two ways. First, we can just use the send function of IPC and send something through a pipe-name. Second, when the on function is called we can send a message back as follows:
 
 
 
