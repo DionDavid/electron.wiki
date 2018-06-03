@@ -7,7 +7,7 @@
       - [Step 1.](#step-1)
       - [Step 2.](#step-2)
       - [Step 3.](#step-3)
-  - [Retrieving information](#retrieving-information)
+    - [Retrieving information](#retrieving-information)
       - [Step 1.](#step-1-1)
       - [Step 2.](#step-2-1)
       - [Step 3.](#step-3-1)
@@ -17,25 +17,12 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+
 # Creation of features
 
 This tutorial is a brief explanation of how to create features for the Servoy Electron Client. The first part will explain on how to create features from the solution side and the other part will explain on how to create features from Electron's side.
 
 [[images/features.png]]
-
-
-- [Angular Service Creation in Servoy Developer](#angular-service-creation-in-servoy-developer)
-  - [Sending Information](#sending-information)
-    - [Step 1.](#step-1)
-    - [Step 2.](#step-2)
-    - [Step 3.](#step-3)
-  - [Retrieving information](#retrieving-information)
-    - [Step 1.](#step-1-1)
-    - [Step 2.](#step-2-1)
-    - [Step 3.](#step-3-1)
-- [Feature creation in Electron](#feature-creation-in-electron)
-  - [Retrieving information](#retrieving-information-1)
-  - [Sending information](#sending-information)
 
 
 ## Angular Service Creation in Servoy Developer
