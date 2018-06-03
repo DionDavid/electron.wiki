@@ -218,8 +218,10 @@ _Figure 3.2.2: Function to send text to printer._
 
 ### Sending information
 
-Sending information back has two ways. First, we can just use the send function of IPC and send something through a pipe-name. Second, when the on function is called we can send a message back as follows:
+Sending information back has two ways. First, we can just use the send function of IPC and send something through a pipe-name. Second, when we receive a message and the on function is called we can send a message back as follows:
 
+[[/images/tutorial-images/electron/6.png]]
+_Figure 3.3.1: Send message back in on function of IPC._
 
 
 
