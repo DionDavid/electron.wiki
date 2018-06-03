@@ -175,7 +175,10 @@ _Figure 2.2.4: Result of retrieving information of attached printers._
 
 ## Feature creation in Electron
 
-Here an explanation will be given to understand how to create a feature in Electron and how the communication will work from Electron to the solution.
+Here an explanation will be given in steps to understand how to create a feature in Electron and how the communication will work from Electron to the solution. First, you should have an understanding of how the processes and inter-process communication (IPC) works. You can read this on these pages inside the wiki:
+
+[Main and Renderer process]();
+[Inter-Process Communication]();
 
 ### Creating a function
 
