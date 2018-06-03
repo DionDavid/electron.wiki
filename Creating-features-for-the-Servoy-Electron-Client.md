@@ -192,7 +192,13 @@ _Figure 3.1.1: initIPC function which includes all the IPC functions._
 [[/images/tutorial-images/electron/2.png]]
 _Figure 3.1.2: Export of the initIPC function._
 
-3. Then in the main.js file we require the printer feature and call the initIPC function of this feature.
+3. Then in the main.js file we require the printer feature at the top and call the initIPC function of this feature in the init function of the main.js file.
+
+- require the printer feature
+
+```javascript
+const printer = require('./components/printer/printer');
+```
 
 [[/images/tutorial-images/electron/3.png]]
 _Figure 3.1.3: Call of the initIPC function of the feature in main.js._
