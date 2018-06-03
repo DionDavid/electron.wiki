@@ -187,7 +187,7 @@ In Figure 1.2.3 we use the IPC function with the pipe name: 'selected-printer' f
 [[/images/tutorial-images/electron/1.png]]
 _Figure 2.2.4: IPC of selected-printer pipe-name._
 
-Inside the IPC function we call another function, which is a function that uses the [node-printer](https://github.com/tojocky/node-printer) library that is required in the top of the file. This function sends a text to the selected-printer. 
+On the moment the on function of the IPC function is called, the IPC function will call another function, which is a function that uses the [node-printer](https://github.com/tojocky/node-printer) library that is required in the top of the file. This function sends a text to the selected-printer. 
 
 [[/images/tutorial-images/electron/2.png]]
 _Figure 2.2.4: Function to send text to printer._
